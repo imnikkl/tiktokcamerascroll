@@ -655,12 +655,17 @@ def test_fist_does_not_re_emit_while_held():
 
 def test_swipe_up_beats_static_gesture():
     c = Classifier()
-    # Feed a fast upward motion on the index tip while also showing Closed_Fist
+    # Feed a fast upward motion on the index tip while also showing Closed_Fist.
+    # The swipe fires mid-sequence (SwipeDetector consumes its history after
+    # emitting), so we capture the first non-None result rather than the last.
+    triggered = None
     for i, t in enumerate([0, 50, 100, 150, 200]):
         y = 0.80 - i * 0.10  # 0.80 → 0.40 (Δy = -0.40)
         result = make_result("Closed_Fist", index_tip_y=y)
         action = c.classify(result, t_ms=t)
-    assert action == Action.SWIPE_UP
+        if action is not None and triggered is None:
+            triggered = action
+    assert triggered == Action.SWIPE_UP
 
 
 def test_no_hand_resets_fist_hold():
