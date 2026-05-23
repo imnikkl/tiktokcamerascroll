@@ -3,7 +3,6 @@ import sys
 
 import cv2
 
-from gesture_tiktok.actions import Action
 from gesture_tiktok.capture import CameraCapture, CameraOpenError
 from gesture_tiktok.classifier import Classifier
 from gesture_tiktok.config import PREVIEW_WINDOW_NAME

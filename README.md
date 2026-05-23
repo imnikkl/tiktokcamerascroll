@@ -8,7 +8,7 @@ Control TikTok web with hand gestures via your webcam.
 |---|---|
 | Swipe up (index finger) | Next video |
 | Swipe down (index finger) | Previous video |
-| Closed fist (✊) held ~1s | Like |
+| Closed fist (✊) held ~0.8s | Like |
 | Open palm (✋) | Play / Pause |
 | Victory (✌️) | Mute / Unmute |
 
