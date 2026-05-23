@@ -220,11 +220,14 @@ from gesture_tiktok.actions import Action
 
 
 def feed(detector: SwipeDetector, points: list[tuple[int, float]]) -> Action | None:
-    """Push (timestamp_ms, y_normalized) samples in order; return the last result."""
-    result = None
+    """Push samples in order. Returns the first non-None result (the swipe action
+    fires mid-sequence and then clears history, so later updates return None)."""
+    triggered = None
     for t, y in points:
         result = detector.update(y, t)
-    return result
+        if result is not None and triggered is None:
+            triggered = result
+    return triggered
 
 
 def test_swipe_up_emits_action_when_finger_moves_up_fast():
