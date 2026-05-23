@@ -8,6 +8,7 @@ dependencies = [
     "opencv-python>=4.10.0",
     "pyautogui>=0.9.54",
     "numpy>=1.26.0",
+    "certifi>=2024.0.0",
 ]
 
 [project.optional-dependencies]
